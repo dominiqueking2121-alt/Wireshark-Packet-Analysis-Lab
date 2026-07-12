@@ -3,29 +3,28 @@
 Network traffic ingestion, deep-packet inspection (DPI), protocol hierarchy analysis, and forensic threat isolation. This project documents live traffic capture, display filtering optimization, and session stream reconstruction.
 
 ## Project Deliverables
-* **[Click here to view my full Technical Lab Report (PDF)](virtualization_and_network_remediation_lab.pdf)** *<!-- Replace filename with your exact Wireshark PDF name later -->*
-* **[Download Raw Packet Capture (.pcapng)](your_file.pcapng)** *<!-- Replace filename with your exact pcap name later -->*
+* **[Click here to view my full Technical Lab Report (PDF)](wireshark_packet_analysis_report.pdf)**
 
 ---
 
 ## Project Walkthrough & Technical Milestones
 
 ### Phase 1: Interface Binding & Live Ingestion Baseline
-The network analyzer was bound to the active local network interface card (NIC). Promiscuous mode was initialized to establish a raw packet ingestion baseline, capturing real-time frame layer data traversing the segment.
+The network analyzer was bound to the active local network interface card (NIC) layer. Promiscuous mode was initialized to establish a raw packet ingestion baseline, capturing real-time frame layer data traversing the local segment.
 
-*<!-- Insert Phase 1 Screenshot Here -->*
+![01 Interface Selection](wireshark_interface_selection.png)
+![02 Live Packet Capture 1](wireshark_live_packet_capture1.png)
+![03 Live Packet Capture 2](wireshark_live_packet_capture2.png)
+![04 Live Packet Capture 3](wireshark_live_packet_capture3.png)
 
-### Phase 2: Protocol Hierarchy & Traffic Distribution Analysis
-A high-level structural audit was executed using the Protocol Hierarchy statistics tool. Network traffic distribution profiles were checked across the stack (Ethernet, IP, TCP, UDP, and Application layers) to identify anomalous bandwidth allocation or unexpected network behavior.
+### Phase 2: Transport Layer Filtering & Handshake Analysis
+Targeted display filters were built and deployed to isolate specific transport layer communications. Transmission Control Protocol (TCP) streams were audited to verify the successful execution of the three-way handshake and analyze segment attributes across the session.
 
-*<!-- Insert Phase 2 Screenshot Here -->*
+![05 TCP Handshake Filter](wireshark_tcp_handshake_filter.png)
+![06 TCP Layer Analysis](wireshark_tcp_layer_analysis.png)
 
-### Phase 3: Display Filtering Logic & Stream Reconstruction
-Targeted display filters were built and deployed to slice through background network noise. Using transport-layer stream reconstruction, individual TCP/HTTP sessions were compiled from raw disjointed packets into human-readable sequence dialogues for forensic auditing.
+### Phase 3: Application Protocol Auditing & Payload Analysis
+Advanced display filtering logic was applied to segment out Application Layer protocols, specifically focusing on Domain Name System (DNS) traffic patterns. Hexadecimal byte structures and raw payload contents were dissected to ensure data integrity and audit for unauthorized data exfiltration signatures.
 
-*<!-- Insert Phase 3 Screenshot Here -->*
-
-### Phase 4: Forensic Anomaly Isolation & Artifact Extraction
-Advanced forensic triage was applied to identify signatures of unencrypted credential transmissions, malicious payloads, or unauthorized network scans. Discovered data objects were safely isolated and exported out of the raw byte stream for threat documentation.
-
-*<!-- Insert Phase 4 Screenshot Here -->*
+![07 DNS Protocol Filter](wireshark_dns_protocol_filter.png)
+![08 DNS Payload Analysis](wireshark_dns_payload_analysis.png)
